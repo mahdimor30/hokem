@@ -1,16 +1,19 @@
 services:
-  basic:
+  app:
     build:
-      context: ../..
-      dockerfile: examples/basic/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     ports:
       - '3000:3000'
     environment:
       NODE_ENV: production
+      # Same mobile/production note as .env: SERVER_URL must be the address
+      # this container is actually reachable at, not localhost, if anything
+      # other than a browser on the same machine will call it.
       SERVER_URL: http://localhost:3000
       DATABASE_URL: file:./.data/dev.db
     volumes:
-      - basic_db:/app/examples/basic/.data
+      - app_db:/app/.data
 
 volumes:
-  basic_db:
+  app_db:

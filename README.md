@@ -55,4 +55,3 @@ bun run start
 
 This is the bare starter. For a fuller foundation — auth, admin, billing, and
 more already wired up — see [FOR_A_REAL_APP.md](./FOR_A_REAL_APP.md).
-# hokem
