@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@source "../**/*.{html,ts,tsx,mdx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Royal Card Pavilion — dark felt-table theme */
+  --background: #111415;
+  --foreground: #e1e3e4;
+
+  --card: #191c1d;
+  --card-foreground: #e1e3e4;
+
+  --popover: #1d2021;
+  --popover-foreground: #e1e3e4;
+
+  /* Royal Gold — brand / CTA / Hokm accent */
+  --primary: #e9c349;
+  --primary-foreground: #241a00;
+
+  --secondary: #282a2b;
+  --secondary-foreground: #e1e3e4;
+
+  --muted: #1d2021;
+  --muted-foreground: #c1c8c2;
+
+  --accent: #282a2b;
+  --accent-foreground: #e1e3e4;
+
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+
+  /* Mint green — wins / positive scores */
+  --success: #a5d0b9;
+  --success-foreground: #0e3727;
+
+  /* Persian Blue — Shelem accent */
+  --tertiary: #b8c4ff;
+  --tertiary-foreground: #002584;
+
+  --border: #414844;
+  --input: #414844;
+  --ring: #e9c349;
+
+  /* Per game-type accent, for tagging matches */
+  --game-hokm: var(--primary);
+  --game-hokm-foreground: var(--primary-foreground);
+  --game-shelem: var(--tertiary);
+  --game-shelem-foreground: var(--tertiary-foreground);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-game-hokm: var(--game-hokm);
+  --color-game-hokm-foreground: var(--game-hokm-foreground);
+  --color-game-shelem: var(--game-shelem);
+  --color-game-shelem-foreground: var(--game-shelem-foreground);
+
+  --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  /* Felt card-table backdrop for hero/atmospheric sections */
+  .felt-texture {
+    background-color: #0e3727;
+    background-image: radial-gradient(circle at 50% 50%, #1b4332 0%, #0e3727 100%);
+  }
+
+  /* Frosted glass panel, matching the Royal Card Pavilion mockups */
+  .glass-panel {
+    background-color: color-mix(in oklab, var(--card) 70%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+}

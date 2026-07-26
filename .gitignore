@@ -1,0 +1,10 @@
+# general
+.DS_Store
+.idea
+.vscode
+.cursor
+
+# custom
+src/generated
+*.db
+node_modules
