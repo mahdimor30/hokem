@@ -9,49 +9,41 @@ datasource db {
 }
 
 model Player {
-  id            String    @id @default(cuid())
+  id            Int      @id @default(autoincrement())
   name          String
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  deletedAt     DateTime?
-  teamsAsFirst  Team[]    @relation("TeamPlayer1")
-  teamsAsSecond Team[]    @relation("TeamPlayer2")
+  createdAt     DateTime @default(now())
+  teamsAsFirst  Team[]   @relation("TeamPlayer1")
+  teamsAsSecond Team[]   @relation("TeamPlayer2")
 }
 
 model Team {
-  id            String    @id @default(cuid())
+  id            Int      @id @default(autoincrement())
   name          String
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  deletedAt     DateTime?
-  player1       Player    @relation("TeamPlayer1", fields: [player1Id], references: [id])
-  player1Id     String
-  player2       Player    @relation("TeamPlayer2", fields: [player2Id], references: [id])
-  player2Id     String
-  matchesAsHome Match[]   @relation("MatchTeamOne")
-  matchesAsAway Match[]   @relation("MatchTeamTwo")
+  createdAt     DateTime @default(now())
+  player1       Player   @relation("TeamPlayer1", fields: [player1Id], references: [id])
+  player1Id     Int
+  player2       Player   @relation("TeamPlayer2", fields: [player2Id], references: [id])
+  player2Id     Int
+  matchesAsHome Match[]  @relation("MatchTeamOne")
+  matchesAsAway Match[]  @relation("MatchTeamTwo")
 }
 
 model Match {
-  id         String    @id @default(cuid())
+  id         Int       @id @default(autoincrement())
   createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  deletedAt  DateTime?
   finishedAt DateTime?
   team1      Team      @relation("MatchTeamOne", fields: [team1Id], references: [id])
-  team1Id    String
+  team1Id    Int
   team2      Team      @relation("MatchTeamTwo", fields: [team2Id], references: [id])
-  team2Id    String
+  team2Id    Int
   hands      Hand[]
 }
 
 model Hand {
-  id          String    @id @default(cuid())
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  deletedAt   DateTime?
-  match       Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  matchId     String
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  match       Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  matchId     Int
   handNumber  Int
   team1Bid    Int
   team1Tricks Int
