@@ -1,4 +1,5 @@
 import { generalLayout } from '@/layouts/general.js'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Link, navigate } from '@/lib/navigation'
 import { prisma } from '@/lib/prisma'
 import { root } from '@/lib/root'
@@ -54,6 +55,20 @@ export const matchCreateMutation = root.lets
 export default generalLayout
   .lets('page', 'home', '/')
   .head({ title: 'بازی‌ها', titleTemplate: null })
+  // TanStack DB's useLiveQuery has no getServerSnapshot, so it can't render
+  // on the server (that's the "Missing getServerSnapshot" crash). The layout
+  // around this page still SSRs; only this page's own body renders
+  // client-only, with a skeleton in the HTML until hydration takes over.
+  .clientOnly(() => (
+    <div className="space-y-6">
+      <div className="space-y-1">
+        <Skeleton className="h-9 w-48" />
+        <Skeleton className="h-5 w-80" />
+      </div>
+      <Skeleton className="h-24 w-full" />
+      <Skeleton className="h-40 w-full" />
+    </div>
+  ))
   .page(() => {
     const matchesQuery = matchListQuery.useQuery()
     const { data: teams } = useLiveQuery((q) => q.from({ team: teamsCollection }))

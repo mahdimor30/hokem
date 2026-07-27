@@ -1,4 +1,5 @@
 import { generalLayout } from '@/layouts/general.js'
+import { Skeleton } from '@/components/ui/skeleton'
 import { prisma } from '@/lib/prisma'
 import { root } from '@/lib/root'
 import { playersCollection } from '@/lib/collections'
@@ -52,6 +53,15 @@ export const playerDeleteMutation = root.lets
 export default generalLayout
   .lets('page', 'players', '/players')
   .head({ title: 'Players' })
+  // Same reason as home.tsx: useLiveQuery (playersCollection) has no
+  // getServerSnapshot and can't render on the server.
+  .clientOnly(() => (
+    <div className="space-y-6">
+      <Skeleton className="h-9 w-40" />
+      <Skeleton className="h-16 w-full" />
+      <Skeleton className="h-40 w-full" />
+    </div>
+  ))
   .page(() => {
     const { data: players, isLoading } = useLiveQuery((q) => q.from({ player: playersCollection }))
     const [name, setName] = useState('')

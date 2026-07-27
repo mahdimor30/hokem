@@ -1,4 +1,5 @@
 import { generalLayout } from '@/layouts/general.js'
+import { Skeleton } from '@/components/ui/skeleton'
 import { prisma } from '@/lib/prisma'
 import { root } from '@/lib/root'
 import { playersCollection, teamsCollection } from '@/lib/collections'
@@ -60,6 +61,15 @@ export const teamDeleteMutation = root.lets
 export default generalLayout
   .lets('page', 'teams', '/teams')
   .head({ title: 'Teams' })
+  // Same reason as home.tsx/players.tsx: this page joins two useLiveQuery
+  // collections, which can't render on the server.
+  .clientOnly(() => (
+    <div className="space-y-6">
+      <Skeleton className="h-9 w-40" />
+      <Skeleton className="h-16 w-full" />
+      <Skeleton className="h-40 w-full" />
+    </div>
+  ))
   .page(() => {
     // Join teams -> player1/player2, so a team card always shows the current
     // player name even if the collections synced at slightly different times.
